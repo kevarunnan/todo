@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>DUO TASK - Best Friends Space</title>
+  
+  <!-- Premium FontAwesome CDN for sleek icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Link to the beautiful stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background decorative blur circles -->
+  <div class="bg-circle bg-circle-1"></div>
+  <div class="bg-circle bg-circle-2"></div>
+
+  <!-- Realtime reactions overlay -->
+  <div id="reaction-overlay"></div>
+
+  <!-- Confetti canvas for celebrations -->
+  <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+
+  <div class="app-container">
+    
+    <!-- Top Header Bar -->
+    <header class="app-header">
+      <div class="brand-container">
+        <img src="https://cdn.corenexis.com/f/r1nuscVEKQw.png" class="app-logo" alt="DUO TASK Logo">
+        <h1 class="app-title">DUO TASK</h1>
+      </div>
+      
+      <!-- User Switcher (Compact bubble style in header) -->
+      <div class="viewer-selector-container">
+        <div class="viewer-switch" id="viewerSwitch">
+          <button class="viewer-btn active akshaya" data-friend="akshaya" title="Viewing as Akshaya">
+            <img src="https://cdn.phototourl.com/free/2026-06-20-0d101a90-fca1-4818-9433-6345e18b6b4c.jpg" alt="AKSHAYA">
+            <span class="btn-text">AKSHAYA</span>
+          </button>
+          <button class="viewer-btn varunnan" data-friend="varunnan" title="Viewing as Varunnan">
+            <img src="https://cdn.corenexis.com/f/CUAFSawvW6Q.jpeg" alt="VARUNNAN">
+            <span class="btn-text">VARUNNAN</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Segmented Controller (List Tabs) -->
+    <div class="list-tabs-container">
+      <div class="list-tabs" id="listTabs">
+        <button class="tab-btn active akshaya-tab" data-tab="akshaya">
+          <i class="fa-solid fa-user-ninja"></i> Akshaya's Tasks
+        </button>
+        <button class="tab-btn varunnan-tab" data-tab="varunnan">
+          <i class="fa-solid fa-user-astronaut"></i> Varunnan's Tasks
+        </button>
+        <div class="tab-indicator" id="tabIndicator"></div>
+      </div>
+    </div>
+
+    <!-- Main Board Content Wrapper -->
+    <div class="slider-wrapper">
+      <main class="columns-container" id="columnsContainer">
+        
+        <!-- Akshaya's Todo Card -->
+        <section class="todo-card akshaya-card active-friend" id="card-akshaya">
+          <div class="card-header">
+            <div class="profile-avatar-container">
+              <img src="https://cdn.phototourl.com/free/2026-06-20-0d101a90-fca1-4818-9433-6345e18b6b4c.jpg" class="profile-avatar" alt="AKSHAYA">
+              <span class="active-pulse"></span>
+            </div>
+            <div class="profile-info">
+              <h2 class="friend-name">AKSHAYA</h2>
+              <span class="friend-status" id="status-akshaya">
+                <i class="fa-solid fa-circle-dot" style="color: #10B981;"></i> Active now
+              </span>
+            </div>
+          </div>
+
+          <!-- Add Task Form -->
+          <form class="add-task-form" id="form-akshaya">
+            <input type="text" class="task-input" placeholder="Add a task for Akshaya..." required>
+            <button type="submit" class="add-btn" aria-label="Add Task">
+              <i class="fa-solid fa-plus"></i>
+            </button>
+          </form>
+
+          <!-- Tasks List -->
+          <ul class="tasks-list" id="list-akshaya">
+            <div class="empty-state">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <span>No tasks yet. Make a start!</span>
+            </div>
+          </ul>
+        </section>
+
+        <!-- Varunnan's Todo Card -->
+        <section class="todo-card varunnan-card" id="card-varunnan">
+          <div class="card-header">
+            <div class="profile-avatar-container">
+              <img src="https://cdn.corenexis.com/f/CUAFSawvW6Q.jpeg" class="profile-avatar" alt="VARUNNAN">
+              <span class="active-pulse"></span>
+            </div>
+            <div class="profile-info">
+              <h2 class="friend-name">VARUNNAN</h2>
+              <span class="friend-status" id="status-varunnan">
+                <i class="fa-solid fa-circle-dot" style="color: #6B7280;"></i> Offline
+              </span>
+            </div>
+          </div>
+
+          <!-- Add Task Form -->
+          <form class="add-task-form" id="form-varunnan">
+            <input type="text" class="task-input" placeholder="Add a task for Varunnan..." required>
+            <button type="submit" class="add-btn" aria-label="Add Task">
+              <i class="fa-solid fa-plus"></i>
+            </button>
+          </form>
+
+          <!-- Tasks List -->
+          <ul class="tasks-list" id="list-varunnan">
+            <div class="empty-state">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <span>No tasks yet. Make a start!</span>
+            </div>
+          </ul>
+        </section>
+
+      </main>
+    </div>
+
+    <footer>
+      <p>DUO TASK • Made with <i class="fa-solid fa-heart"></i> for best friends</p>
+    </footer>
+  </div>
+
+  <!-- Load JavaScript Code as Module -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
